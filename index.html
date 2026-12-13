@@ -150,7 +150,8 @@ function tanla(k) {
   clearInterval(taymer);
   const s = S[i], tugmalar = [...document.querySelectorAll(".javob")];
   if (tugmalar[0].disabled) return;
-  tugmalar.forEach((b, n) => { b.disabled = true; if (n === s.d) b.classList.add("togri"); else if (n === k) b.classList.add("xato"); else b.classList.add("xira"); });
+  const vaqt = k === -1;
+  tugmalar.forEach((b, n) => { b.disabled = true; if (!vaqt && n === s.d) b.classList.add("togri"); else if (n === k) b.classList.add("xato"); else b.classList.add("xira"); });
   const togri = k === s.d;
   if (togri) { ball++; titra("success"); } else titra("error");
   javoblar.push(k);
@@ -158,7 +159,7 @@ function tanla(k) {
   const sarl = k === -1 ? M.wa_waqit : (togri ? M["test_durıs"] : M.test_qate.replace("{juwap}", s.j[s.d]));
   $("izoh").innerHTML = "<b></b><span></span>";
   $("izoh").querySelector("b").textContent = sarl;
-  $("izoh").querySelector("span").textContent = "💡 " + s.t;
+  $("izoh").querySelector("span").textContent = vaqt ? "" : "💡 " + s.t;
   $("izoh").style.display = "block";
   $("keyingi").style.display = "block";
   $("keyingi").textContent = i + 1 < N ? M.test_keyingi : "🏁";
